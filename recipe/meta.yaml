@@ -1,18 +1,18 @@
 {% set name = "pyxattr" %}
-{% set version = "0.8.1" %}
+{% set version = "0.9.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pyxattr-{{ version }}.tar.gz
-  sha256: 48c578ecf8ea0bd4351b1752470e301a90a3761c7c21f00f953dcf6d6fa6ee5a
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pyxattr-{{ version }}.tar.gz
+  sha256: 9e459f91268bc97daa6ccd49f3f96cfd1189e52d072cca66cb685c6bdf3d7516
 
 build:
   skip: true  # [win32 or win64 or py < 38]
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 3
+  number: 0
 
 requirements:
   build:
